@@ -1,0 +1,49 @@
+---
+If:
+  PathMatch:
+    - /usr/src/linux-headers-.*
+    - /home/gmmak/dev/os-2/lab_07/.*
+CompileFlags:
+  CompilationDatabase: /home/gmmak/dev/os-2/lab_07/
+  Remove:
+    - -mpreferred-stack-boundary=*
+    - -fmin-function-alignment=*
+    - -fconserve-stack
+    - -fsanitize=bounds-strict
+    - -fzero-init-padding-bits=*
+    - -mindirect-branch-register
+    - -fno-allow-store-data-races
+    - -mindirect-branch=*
+    - -mfunction-return=*
+    - -mrecord-mcount
+    - -fno-stack-clash-protection
+    - -fcf-protection=*
+    - -falign-jumps=*
+    - -falign-loops=*
+    - -falign-functions=*
+---
+
+If:
+  PathMatch:
+    - /home/gmmak/personal/linux/linux/.*
+CompileFlags:
+  CompilationDatabase: /home/gmmak/personal/linux/linux/
+  Add:
+    - -Iinclude
+    - -Iarch/x86/include
+    - -Iinclude/generated
+    - -D__KERNEL__
+  Remove:
+    - -maccumulate-outgoing-args
+    - "-Werror"
+    - "-Werror=*"
+
+Diagnostics:
+  Suppress:
+    - err_pp_file_not_found
+
+Index:
+  Background: Build
+
+Completion:
+  HeaderInsertion: Never
