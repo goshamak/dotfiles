@@ -56,7 +56,7 @@ return {
 	keys = {
 		{ "<leader>Gs", git_status, desc = "Git status" },
 		{ "<leader>Gc", "<cmd>Git commit<cr>", desc = "Git commit" },
-		{ "<leader>Gp", "<cmd>Git push<cr>", desc = "Git push" },
+		{ "<leader>Gp", "<cmd>Git -c pager.push=cat push<cr>", desc = "Git push" },
 		{ "<leader>GP", "<cmd>Git pull<cr>", desc = "Git pull" },
 		{ "<leader>Gb", "<cmd>Git blame<cr>", desc = "Git blame" },
 		{ "<leader>Gd", "<cmd>vertical Gdiffsplit<cr>", desc = "Git diff" },
