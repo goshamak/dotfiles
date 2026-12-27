@@ -96,3 +96,17 @@ vim.opt.colorcolumn = "80"
 -- disable netrw
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+
+-- folding
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldtext = "getline(v:foldstart)"
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
+
+-- remove dashes inside git diff
+vim.opt.fillchars:append({ diff = " " })
+
+-- scroll sensitivity
+vim.opt.mousescroll = "ver:1,hor:1"

@@ -19,12 +19,12 @@ export JAVA_HOME="/usr/lib/jvm/jdk-21.0.8-oracle-x64"
 # Pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
+command -v pyenv >/dev/null && eval "$(pyenv init - zsh)"
 
 export PATH=$PATH:$JAVA_HOME/bin
-export PATH=$PATH:/home/gmmak/.local/bin
+export PATH=$PATH:$HOME/.local/bin
 export PATH=$PATH:/usr/local/go/bin
-export PATH=$PATH:$(go env GOPATH)/bin
+command -v go >/dev/null && export PATH=$PATH:$(go env GOPATH)/bin
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -102,7 +102,7 @@ plugins=(
     jsontools
 )
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -147,10 +147,13 @@ export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/gmmak/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 
-export PATH="$PATH:$HOME/.zig/zig-x86_64-linux-0.16.0"
+export PATH="$HOME/.zig/zig-x86_64-linux-0.17.0:$PATH"
 export PATH="$PATH:$HOME/.typst"
 export PATH="$PATH:/opt/blender/blender-5.1.2-linux-x64"
 export PATH="$PATH:$HOME/.odin/odin-linux-amd64-nightly+2026-06-08"
+
+# Prefer the user installation of Ghostty over the Ubuntu package.
+export PATH="$HOME/.local/opt/ghostty-1.4.0/bin:$PATH"

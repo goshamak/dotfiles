@@ -1,0 +1,49 @@
+tabbar tabbox {
+    min-height: 24px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+tabbar tab {
+    min-height: 20px;
+    padding: 0px 0px;
+    border-radius: 5px;
+}
+
+tabbar tab button.image-button {
+    min-width: 16px;
+    min-height: 16px;
+}
+
+tabbar tab label {
+    font-size: 18px;
+}
+
+/* Фон всей панели вкладок */
+tabbar .box {
+    background-color: #1a1b26;
+}
+
+/* Неактивные вкладки */
+tabbar tab {
+    background-color: #24283b;
+    color: #a9b1d6;
+}
+
+/* Активная вкладка */
+tabbar tab:selected {
+    background-color: #7aa2f7;
+    color: #1a1b26;
+}
+
+/* При наведении мыши */
+tabbar tab:hover {
+    background-color: #414868;
+    color: #c0caf5;
+}
+
+/* При наведении на активную вкладку */
+tabbar tab:selected:hover {
+    background-color: #89b4fa;
+    color: #1a1b26;
+}

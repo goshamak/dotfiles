@@ -2,9 +2,9 @@
 If:
   PathMatch:
     - /usr/src/linux-headers-.*
-    - /home/gmmak/dev/os-2/lab_07/.*
+    - /home/gmmak/dev/cw-os/code/lighter/kernel/.*
 CompileFlags:
-  CompilationDatabase: /home/gmmak/dev/os-2/lab_07/
+  CompilationDatabase: /home/gmmak/dev/cw-os/code/lighter/kernel/
   Remove:
     - -mpreferred-stack-boundary=*
     - -fmin-function-alignment=*

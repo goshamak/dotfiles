@@ -1,0 +1,10 @@
+*.bak
+*.before-*
+*.swp
+*~
+.nvimlog
+.gitconfig.local
+.zsh_history
+/tmux/.config/tmux/plugins/
+/codex/.codex/*
+!/codex/.codex/AGENTS.md
